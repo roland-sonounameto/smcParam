@@ -1,0 +1,19 @@
+netType,EHT,reference,parameter,aged_time,Unwashed,Washed,36m,halflife_insecticide_washed,halflife_insecticide
+Pyrethroid-only,Agbevo,Agbevo et al.,Postprandialkilling,3,0.07,0.05,0.07,10.5,Inf
+Interceptor G2,Agbevo,Agbevo et al.,Postprandialkilling,3,0.42,0.38,0.03,31.5,3.230769231
+PermaNet 3.0,Agbevo,Agbevo et al.,Postprandialkilling,3,0.25,0.08,0.08,4.411764706,4.411764706
+Royal Guard,Agbevo,Agbevo et al.,Postprandialkilling,3,0.34,0.06,0.03,3.642857143,3.290322581
+Pyrethroid-only,Agbevo,Agbevo et al.,Preprandialkilling,3,0.06,0.06,0.08,Inf,-9
+Interceptor G2,Agbevo,Agbevo et al.,Preprandialkilling,3,0.44,0.38,0.17,22,4.888888889
+PermaNet 3.0,Agbevo,Agbevo et al.,Preprandialkilling,3,0.25,0.08,0.14,4.411764706,6.818181818
+Royal Guard,Agbevo,Agbevo et al.,Preprandialkilling,3,0.29,0.06,0.12,3.782608696,5.117647059
+Pyrethroid-only,Agbevo,Agbevo et al.,InitialRepellentEfficacy,3,0.14,0.11,0.57,14,-0.976744186
+Interceptor G2,Agbevo,Agbevo et al.,InitialRepellentEfficacy,3,0.05,0.01,0.35,3.75,-0.5
+PermaNet 3.0,Agbevo,Agbevo et al.,InitialRepellentEfficacy,3,0.53,0.37,0.64,9.9375,-14.45454545
+Royal Guard,Agbevo,Agbevo et al.,InitialRepellentEfficacy,3,0.72,0.08,0.62,3.375,21.6
+Pyrethroid-only,Agbevo,Agbevo et al.,KillingDuringHostSeeking,3,5.28,8.63,8.02,-4.728358209,-5.781021898
+Interceptor G2,Agbevo,Agbevo et al.,KillingDuringHostSeeking,3,63.1,77.79,21.77,-12.88631722,4.580208081
+PermaNet 3.0,Agbevo,Agbevo et al.,KillingDuringHostSeeking,3,22.81,10.8,15.59,5.697751873,9.477839335
+Royal Guard,Agbevo,Agbevo et al.,KillingDuringHostSeeking,3,25.66,8.25,12.54,4.421596783,5.867378049
+Pyrethroid-only,Agbevo,Agbevo et al.,alpha_0,3,0.93,0.92,0.85,279,34.875
+Pyrethroid-only,Agbevo,Agbevo et al.,mu_0,3,0.02,0.01,0.01,6,6
