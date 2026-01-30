@@ -7,7 +7,7 @@ library(dplyr)
 library(tidyr)
 library(RSQLite)
 
-today_date <- gsub(x=lubridate::today()-7,pattern = "-", replacement = "_")
+today_date <- gsub(x=lubridate::today(),pattern = "-", replacement = "_")
 experiment_name = paste0("RCT_Tine_et_al",today_date)
 loadExperiment(file.path(experiment_name))
 listCache()
@@ -32,3 +32,4 @@ all_simul_merged = merge(all_simul, scens, by = c("scenario_id"))
 
 all_simul_merged$month = lubridate::month(as.Date(all_simul_merged$date))
 all_simul_merged$year = lubridate::year(as.Date(all_simul_merged$date))
+

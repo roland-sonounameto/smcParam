@@ -29,25 +29,25 @@ library(data.table)
 #### For testing the calibration:
 country_iso = "SEN"
 
-temps= format( today()-2, "%Y_%m_%d")
+today_date= format( today()-2, "%Y_%m_%d")
 # today_date = "2025_11_25"
 
 expName = paste0("RCT_Tine_et_al",today_date)
 
-countryfolder = "/scicore/home/pothin/GROUP/OM_BEN"
-
-root_dir_path = file.path(countryfolder, "workflow_24_XX", expName)
-data = file.path(countryfolder, "Data")
-
-
-results = file.path(root_dir_path, paste0("results") )
-dir.create(results)
+# countryfolder = "/scicore/home/pothin/GROUP/OM_BEN"
+# 
+# root_dir_path = file.path(countryfolder, "workflow_24_XX", expName)
+# data = file.path(countryfolder, "Data")
+# 
+# 
+# results = file.path(root_dir_path, paste0("results") )
+# dir.create(results)
 
 
 # Load the scenario specifications (countryDat file) and the country data
 
 #countryDat_file = file.path("/scicore/home/pothin/GROUP/OM_BEN/Data/calibration/country_updated2025_11_11.csv")
-countryDat = read.delim('countryDat_Tine_et_al.csv', dec = '.', sep = ';')
+countryDat = read.delim('raw_data/countryDat_Tine_et_al.csv', dec = '.', sep = ';')
 integer_cols <- sapply(countryDat, is.integer)
 countryDat[integer_cols] <- lapply(countryDat[integer_cols], as.numeric)
 
@@ -60,9 +60,9 @@ gc()
 # ben_shp = sf::read_sf("/scicore/home/pothin/GROUP/OM_BEN/Data/shapefile/Admin2/Admin2.shp")
 # ben_shp$Admin2 |> unique() |> sort()
 
-countryDat = read_csv(countryDat_file)
+# countryDat = read_csv(countryDat_file)
 
-countryDat$setting = str_to_lower(countryDat$Admin2)
+countryDat$setting = str_to_lower(countryDat$admin2)
 
 # Read the results table from the database:
 # open database connection:
@@ -161,7 +161,7 @@ all_simul_merged[, `:=`(
 
 
 
-all_fitDat = read_csv("velingara_pfpr_2010_2024.csv")
+all_fitDat = read_csv("raw_data/velingara_pfpr_2010_2024.csv")
 
 all_fitDat <- all_fitDat %>% 
            mutate(
@@ -169,7 +169,7 @@ all_fitDat <- all_fitDat %>%
              PfPR_LCI     = pfpr_min/100,
              PfPR_UCI     = pfpr_max/100,
              pfpr_median  = pfpr_median/100,
-             sd      = pfpr_sd/100,
+             std      = pfpr_sd/100,
              setting      = region,
              sub          = location,
              age          = '2-10'
@@ -195,6 +195,9 @@ gc()
 calibration_spec = list(cols_observed = "PR_obs",
                         cols_simulated = "PR")
 
+calibration_spec$cols_observed <- all_fitDat$PR_obs; calibration_spec$cols_simulated<- all_simul_merged$PR
+
+
 
 lambda = 1
 select_subset = 0.7
@@ -205,8 +208,8 @@ all_simul_merged$setting = all_simul_merged$admin1
 all_simul_merged$sub = all_simul_merged$admin2
 
 cali_output = calibrate_country(simul_df = all_simul_merged |>
-                                  filter(year %in% unique(all_fitDat$year),
-                                        age_group=='2-10' ),
+                                  filter(age=='2-10',
+                                         year == unique(all_fitDat$year)),
                                 data_to_fit =all_fitDat ,
                                 calibration_spec = calibration_spec,
                                 confidence = 0.95, lambda = lambda,
@@ -219,7 +222,7 @@ cali_output = calibrate_country(simul_df = all_simul_merged |>
                                 # lower_threshold2 =7,
                                 upper_threshold = 150,
                                 upper_threshold2 = 200,
-                                inside_window = F)
+                                inside_window = T)
 
 
 
@@ -232,17 +235,17 @@ best_EIRs_ci <- cali_output$best_EIRs_ci
 gc()
 
 # BB: save selected simulations
-select_sim <- all_simul_merged_td |>
+select_sim <- all_simul_merged|>
   rename("EIR_sim" = EIR) |>
   left_join(best_EIRs_ci)  |>
   filter(EIR_sim == EIR )
 
-select_sim_lci <- all_simul_merged_td |>
+select_sim_lci <- all_simul_merged|>
   rename("EIR_sim" = EIR) |>
   left_join(best_EIRs_ci) |>
   filter(EIR_sim == EIR_lci)
 
-select_sim_uci <- all_simul_merged_td |>
+select_sim_uci <- all_simul_merged|>
   rename("EIR_sim" = EIR) |>
   left_join(best_EIRs_ci) |>
   filter(EIR_sim == EIR_uci)

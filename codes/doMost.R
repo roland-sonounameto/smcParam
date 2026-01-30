@@ -18,7 +18,7 @@ today_date <- gsub(x=lubridate::today(),pattern = "-", replacement = "_")
 
 expName <- paste0("RCT_Tine_et_al",today_date)
 
-countrydat = read.delim('countryDat_Tine_et_al.csv', dec = '.', sep = ';')
+countrydat = read.delim('raw_data/countryDat_Tine_et_al.csv', dec = '.', sep = ';')
 integer_cols <- sapply(countrydat, is.integer)
 countrydat[integer_cols] <- lapply(countrydat[integer_cols], as.numeric)
 
@@ -64,11 +64,10 @@ createBaseXml(baseList_country,replace = TRUE)
 
 ##-- creating the experiment
 full           = list()
-full$seed      = 1:5
+full$seed      = 1:1
 full$admin1   = unique(countrydat$admin1)
 full$pop       = 5000L
-full$EIR = c(seq(12,250,2))
-
+full$EIR = c(seq(12,250,5))  #start from 5 
 
 
 scens = expand.grid(full)
@@ -228,7 +227,8 @@ if(test){
                              "nUncomp", "nHost", "nPatent",
                              "nSevere", "nDirDeaths",
                              "expectedDirectDeaths",
-                             "nTreatments1", "nTreatments2", "nTreatments3"
+                             "nTreatments1", "nTreatments2", "nTreatments3",
+                             "nMDAs", "totalInfs", "nInfect"
   )
   
   #
